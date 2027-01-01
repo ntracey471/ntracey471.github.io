@@ -4,10 +4,11 @@
   Source: docs/site/ in the TennisSim repo. Goes in the root of the ntracey471.github.io repo.
   Leave app-ads.txt, support/ and the tennissim-privacy repo as they are.
 
-  LAUNCH DAY (3 edits):
+  LAUNCH DAY (4 edits):
   1. Below, change data-state="coming" to data-state="live".
   2. Replace both APP_STORE_LINK with the app's App Store address.
   3. In the two description tags, remove "Coming to the App Store in January 2027. ".
+  4. Replace assets/trailer.mp4 with the "Out now" version (its last card says "Coming this month").
 -->
 <html lang="en" data-state="coming">
 <head>
@@ -50,7 +51,7 @@
   .hero { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:56px; align-items:center; padding:44px 0 60px; }
   h1 { font-size:clamp(42px, 6vw, 72px); }
   .hero p { font-size:20px; color:#d3daea; margin:22px 0 30px; max-width:32em; }
-  .hero picture img { border-radius:20px; box-shadow:0 24px 60px rgba(0,0,0,.35); width:100%; }
+  .trailer { display:block; width:100%; max-width:430px; height:auto; aspect-ratio:18/25; margin:0 auto; border-radius:20px; background:var(--cream); box-shadow:0 24px 60px rgba(0,0,0,.35); }
   .cta { display:inline-block; background:var(--amber); color:var(--ink); font-weight:700; font-size:18px;
          padding:15px 26px; border-radius:14px; text-decoration:none; }
   .soon { display:inline-block; font-weight:700; padding:13px 0 13px 18px; border-left:5px solid var(--red); }
@@ -102,6 +103,7 @@
     .row.flip > :first-child { order:0; }
     .hero { padding:24px 0 48px; gap:36px; }
     .hero p { font-size:18px; }
+    .trailer { max-width:360px; }
     .row, .faq { padding:52px 0; }
     .maker .wrap { padding-top:52px; padding-bottom:52px; gap:20px; }
     .maker p { font-size:19px; }
@@ -124,12 +126,7 @@
         <a class="cta live" href="APP_STORE_LINK">Get it on the App Store</a>
         <span class="on">Buy once, play on iPhone, iPad and Mac</span>
       </div>
-      <!-- When the trailer is ready, put trailer.mp4 in assets/ and replace <picture> with:
-      <video controls playsinline preload="none" poster="assets/match.png" src="assets/trailer.mp4" style="width:100%;border-radius:20px"></video> -->
-      <picture>
-        <source media="(max-width:820px)" srcset="assets/court.png" width="837" height="981">
-        <img src="assets/match.png" width="1800" height="919" alt="A live match on grass in TennisSim: the court, the score, and the tactics each player is using.">
-      </picture>
+      <video class="trailer" controls playsinline preload="none" width="720" height="1000" poster="assets/trailer.jpg" src="assets/trailer.mp4" aria-label="TennisSim trailer, 22 seconds, with music. Create a player, plan trips, train, choose gear, change tactics after losing the first set, and win a Major."></video>
     </div>
 
     <div class="season">
