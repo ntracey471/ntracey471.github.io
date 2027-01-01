@@ -1,3 +1,217 @@
-<p>TennisSim by NTGames. 
-  <a href="/tennissim-privacy/">
-    Privacy policy</a></p>
+<!DOCTYPE html>
+<!--
+  TennisSim home page: https://ntracey471.github.io/
+  Source: docs/site/ in the TennisSim repo. Goes in the root of the ntracey471.github.io repo.
+  Leave app-ads.txt, support/ and the tennissim-privacy repo as they are.
+
+  LAUNCH DAY (3 edits):
+  1. Below, change data-state="coming" to data-state="live".
+  2. Replace both APP_STORE_LINK with the app's App Store address.
+  3. In the two description tags, remove "Coming to the App Store in January 2027. ".
+-->
+<html lang="en" data-state="coming">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TennisSim: a tennis career game for iPhone, iPad and Mac</title>
+<meta name="description" content="Coming to the App Store in January 2027. Start at 15 with no ranking. Plan your weeks, manage your money and climb to the biggest tournaments in the world.">
+<link rel="canonical" href="https://ntracey471.github.io/">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="theme-color" content="#0b1f4b">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ntracey471.github.io/">
+<meta property="og:title" content="TennisSim: build a tennis career from 15">
+<meta property="og:description" content="Coming to the App Store in January 2027. A tennis career game for iPhone, iPad and Mac.">
+<meta property="og:image" content="https://ntracey471.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --navy:#0b1f4b; --red:#d9142b; --cream:#f4f2ee; --line:#e4e0d8; --ink:#1a1a1a; --soft:#5d5854;
+          --amber:#d99a06; --hard:#6ea0f7; --clay:#f0a24e; --grass:#62c98a; --indoor:#b98af5; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; color-scheme:light; }
+  body { margin:0; background:var(--cream); color:var(--ink);
+         font:18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  img { display:block; max-width:100%; height:auto; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--amber); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  h1, h2 { font-weight:800; letter-spacing:-.025em; line-height:1.06; text-wrap:balance; margin:0; }
+  h2 { font-size:clamp(30px, 4.4vw, 46px); }
+  p { margin:0; text-wrap:pretty; }
+
+  /* Top */
+  .top { background:var(--navy); color:#fff; overflow:hidden; }
+  nav { display:flex; align-items:center; gap:12px; padding:20px 0; font-weight:700; }
+  nav img { width:40px; height:40px; border-radius:9px; }
+  nav a { margin-left:auto; font-weight:500; font-size:16px; padding:10px 0; }
+  .hero { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:56px; align-items:center; padding:44px 0 60px; }
+  h1 { font-size:clamp(42px, 6vw, 72px); }
+  .hero p { font-size:20px; color:#d3daea; margin:22px 0 30px; max-width:32em; }
+  .hero picture img { border-radius:20px; box-shadow:0 24px 60px rgba(0,0,0,.35); width:100%; }
+  .cta { display:inline-block; background:var(--amber); color:var(--ink); font-weight:700; font-size:18px;
+         padding:15px 26px; border-radius:14px; text-decoration:none; }
+  .soon { display:inline-block; font-weight:700; padding:13px 0 13px 18px; border-left:5px solid var(--red); }
+  .on { display:block; margin-top:14px; font-size:16px; color:#aeb9d2; }
+  [data-state="coming"] .live, [data-state="live"] .coming { display:none; }
+
+  /* The season: one bar a week, coloured by the game's own calendar */
+  .season { padding:0 0 44px; }
+  .season p { font-weight:700; font-size:20px; margin-bottom:16px; }
+  .bars { display:flex; align-items:flex-end; gap:3px; height:64px; }
+  .bars i { flex:1; height:36px; border-radius:3px; background:#44557f; }
+  .bars .major { height:64px; }
+  .hard { background:var(--hard) !important; } .clay { background:var(--clay) !important; }
+  .grass { background:var(--grass) !important; } .indoor { background:var(--indoor) !important; }
+  .key { display:flex; flex-wrap:wrap; gap:6px 20px; margin:14px 0 0; padding:0; list-style:none; font-size:15px; color:#c3ccdf; }
+  .key b { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:7px; }
+
+  /* Features */
+  .row { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:56px; align-items:center; padding:76px 0; border-bottom:1px solid var(--line); }
+  .row.flip { grid-template-columns:minmax(0,7fr) minmax(0,4fr); }
+  .row.flip > :first-child { order:2; }
+  .row p { color:var(--soft); margin-top:16px; }
+  .shot { background:#fff; border:1px solid var(--line); border-radius:20px; padding:14px; }
+  .shot img { width:100%; border-radius:8px; }
+  .row.end { border-bottom:0; }
+
+  /* Maker */
+  .maker { background:#1f5a38; color:#fff; }
+  .maker .wrap { padding-top:76px; padding-bottom:76px; display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:24px 56px; }
+  .maker p { font-size:21px; line-height:1.5; }
+  .maker p + p { margin-top:18px; }
+
+  /* Questions */
+  .faq { padding:76px 0; display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:32px 56px; }
+  dl { margin:0; } dt { font-weight:700; font-size:19px; } dd { margin:6px 0 28px; color:var(--soft); } dd:last-child { margin-bottom:0; }
+
+  footer { background:var(--navy); color:#c3ccdf; font-size:16px; }
+  footer .wrap { padding-top:56px; padding-bottom:48px; }
+  footer h2 { color:#fff; margin-bottom:24px; }
+  footer .soon { color:#fff; }
+  .links { display:flex; flex-wrap:wrap; gap:4px 28px; margin:36px 0 14px; }
+  .links a { padding:10px 0; color:#fff; }
+  .small { font-size:14px; max-width:70ch; }
+
+  @media (max-width:820px) {
+    body { font-size:17px; }
+    .wrap { padding:0 20px; }
+    .hero, .row, .row.flip, .maker .wrap, .faq { grid-template-columns:minmax(0,1fr); gap:28px; }
+    .row.flip > :first-child { order:0; }
+    .hero { padding:24px 0 48px; gap:36px; }
+    .hero p { font-size:18px; }
+    .row, .faq { padding:52px 0; }
+    .maker .wrap { padding-top:52px; padding-bottom:52px; gap:20px; }
+    .maker p { font-size:19px; }
+    .bars { gap:2px; height:52px; } .bars i { height:28px; border-radius:2px; } .bars .major { height:52px; }
+    .shot { padding:8px; border-radius:16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Main"><img src="assets/icon.png" alt="" width="40" height="40">TennisSim <a href="/support/">Support</a></nav>
+
+    <div class="hero">
+      <div>
+        <h1>Build a tennis career from 15.</h1>
+        <p>Start with no ranking. Plan your weeks, manage your money and climb from junior events to the biggest tournaments in the world.</p>
+        <span class="soon coming">Coming to the App Store in January 2027</span>
+        <a class="cta live" href="APP_STORE_LINK">Get it on the App Store</a>
+        <span class="on">For iPhone, iPad and Mac</span>
+      </div>
+      <!-- When the trailer is ready, put trailer.mp4 in assets/ and replace <picture> with:
+      <video controls playsinline preload="none" poster="assets/match.png" src="assets/trailer.mp4" style="width:100%;border-radius:20px"></video> -->
+      <picture>
+        <source media="(max-width:820px)" srcset="assets/court.png" width="837" height="981">
+        <img src="assets/match.png" width="1800" height="919" alt="A live match on grass in TennisSim: the court, the score, and the tactics each player is using.">
+      </picture>
+    </div>
+
+    <div class="season">
+      <p>52 weeks a season. Every one is yours to plan.</p>
+      <div class="bars" role="img" aria-label="The game's season, week by week: hard courts, then clay, grass, hard courts again and indoors. The four Majors stand taller."><i class="hard"></i><i class="hard major"></i><i class="hard major"></i><i class="hard"></i><i class="indoor"></i><i class="indoor"></i><i class="hard"></i><i class="hard"></i><i class="indoor"></i><i class="hard"></i><i class="hard"></i><i class="hard"></i><i class="clay"></i><i class="clay"></i><i class="clay"></i><i class="clay"></i><i class="clay"></i><i class="clay"></i><i class="clay"></i><i class="clay"></i><i class="clay major"></i><i class="clay major"></i><i class="grass"></i><i class="grass"></i><i class="grass"></i><i class="grass"></i><i class="grass major"></i><i class="grass major"></i><i class="clay"></i><i class="hard"></i><i class="hard"></i><i class="hard"></i><i class="hard"></i><i class="hard"></i><i class="hard major"></i><i class="hard major"></i><i class="hard"></i><i class="hard"></i><i class="hard"></i><i class="hard"></i><i class="indoor"></i><i class="indoor"></i><i class="indoor"></i><i class="indoor"></i><i class="indoor"></i><i class="indoor"></i><i class="indoor"></i><i class="indoor"></i><i class="indoor"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+      <ul class="key"><li><b class="hard"></b>Hard</li><li><b class="clay"></b>Clay</li><li><b class="grass"></b>Grass</li><li><b class="indoor"></b>Indoor</li><li>Tall bars are the Majors</li></ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="row">
+      <div><h2>Choose where to play, and what you can afford.</h2>
+        <p>Every trip has a price. Chase points on another continent, stay close to home, or skip a week to rest and train.</p></div>
+      <div class="shot"><picture>
+        <source media="(max-width:820px)" srcset="assets/calendar-small.png" width="985" height="215">
+        <img loading="lazy" src="assets/calendar.png" width="1600" height="760" alt="The calendar for one week, with tournaments at each level, their ranking points and what the trip costs."></picture></div>
+    </section>
+
+    <section class="row flip">
+      <div><h2>Change tactics when it’s going wrong.</h2>
+        <p>Watch the match point by point and switch your plan at the changeovers. Hire a coach to tell you what’s working. Your opponent can adapt too.</p></div>
+      <div class="shot"><picture>
+        <source media="(max-width:820px)" srcset="assets/tactics-small.png" width="1012" height="486">
+        <img loading="lazy" src="assets/tactics.png" width="1400" height="448" alt="Changeover tactics: choices for rallies, serving and returning, each rated best, even or weak against this opponent."></picture></div>
+    </section>
+
+    <section class="row">
+      <div><h2>Sign sponsors who expect results.</h2>
+        <p>Negotiate the money, then hit the targets. It pays for your coach, your physio, your racquets and the next flight.</p></div>
+      <div class="shot"><img loading="lazy" src="assets/sponsor.png" width="1100" height="480" alt="A sponsor’s renewal offer: a weekly payment for 52 weeks, with bonuses for winning a title and reaching a Major quarter-final."></div>
+    </section>
+
+    <section class="row flip end">
+      <div><h2>Climb past 1,500 professionals.</h2>
+        <p>They play their own season, get better, get older and retire. Three hundred juniors are coming up behind them, and behind you.</p></div>
+      <div class="shot"><picture>
+        <source media="(max-width:820px)" srcset="assets/rankings-small.png" width="880" height="930">
+        <img loading="lazy" src="assets/rankings.png" width="1600" height="726" alt="The world rankings, with your player fifth in the world."></picture></div>
+    </section>
+  </div>
+
+  <section class="maker">
+    <div class="wrap">
+      <h2>Made by a tennis coach.</h2>
+      <!-- YOUR STORY: add to this paragraph in your own words.
+           How long have you coached, at what level, and what made you start building this? -->
+      <div><p>Matches are only part of a tennis career. This game is about the rest of it too: the travel, the money, the injuries, and the weeks when nothing goes right.</p></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="faq">
+      <h2>Good to know</h2>
+      <!-- Once the price is decided, add:
+      <dt>Is it free?</dt><dd>Yes, it’s free to download.</dd> -->
+      <dl>
+        <dt>Do I control the shots?</dt>
+        <dd>No. You make the decisions and set the tactics, and the match plays out from there.</dd>
+        <dt>Are there ads or purchases?</dt>
+        <dd>On iPhone and iPad you can buy optional packs of game money, training points and energy items, or choose to watch an ad for a free energy item. You can earn it all by playing. A career that uses a pack is marked “Assisted”. The Mac version has no ads or purchases.</dd>
+        <dt>Can I play offline?</dt>
+        <dd>Yes. Only ads and purchases need a connection, and there’s no account to create.</dd>
+        <dt>What do I need to run it?</dt>
+        <dd>An iPhone or iPad with iOS or iPadOS 18.3 or later, or a Mac with macOS 26 or later.</dd>
+        <dt>Can I move a career to another device?</dt>
+        <dd>Yes. Export it as a file and import it on the other device. Careers don’t sync by themselves.</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>How far will you get?</h2>
+    <span class="soon coming">Coming to the App Store in January 2027</span>
+    <a class="cta live" href="APP_STORE_LINK">Get it on the App Store</a>
+    <!-- Add social links here once the accounts exist. -->
+    <div class="links"><a href="/support/">Support</a><a href="/tennissim-privacy/">Privacy policy</a><a href="mailto:tennissimsupport@gmail.com">tennissimsupport@gmail.com</a></div>
+    <p class="small">All players, tournaments and sponsors in the game are fictional. TennisSim is not affiliated with any tennis organisation, tournament, player or brand. © 2026 Nicholas Tracey</p>
+  </div>
+</footer>
+</body>
+</html>
